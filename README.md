@@ -33,7 +33,7 @@ Instead of iterating on the expensive $X \in \mathbb{R}^{n \times m}$ matrix, Gr
 >      - $R_2 \gets XX^\top$
 >      - $Q_2 \gets I$
 >    - $Z_t \gets b_t R_{t-1} + c_t R_{t-1}^2$
->    - $Q_t \gets Q_{t-1} Z_t + a_t Q_{t-1}$
+>    - $Q_t \gets Z_t Q_{t-1} + a_t Q_{t-1}$ &emsp; // Left-applied for $n \leq m$ ($X \gets Q X$); use $Q_{t-1} Z_t + a_t Q_{t-1}$ if $X \gets X Q$
 >    - $RZ_t \gets R_{t-1} Z_t + a_t R_{t-1}$
 >    - $R_t \gets Z_t (RZ_t) + a_t (RZ_t)$
 > 7. $X \gets Q_4 X$

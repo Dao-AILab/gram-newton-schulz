@@ -59,7 +59,10 @@ def _make_compiled_gram(ops, ns_coefficients, gram_newton_schulz_reset_iteration
             if i == 0 or i in gram_newton_schulz_reset_iterations:
                 Q = Z + a * I
             else:
-                Q = ops.sym_baddbmm(Q, Z, C=Q, beta=a)
+                if tall_skinny:
+                    Q = ops.mm_add(Q, Z, C=Q, beta=a)
+                else:
+                    Q = ops.mm_add(Z, Q, C=Q, beta=a)
             if i < len(ns_coefficients) - 1 and i + 1 not in gram_newton_schulz_reset_iterations:
                 RZ = ops.sym_baddbmm(R, Z, C=R, beta=a)
                 R = ops.sym_baddbmm(Z, RZ, C=RZ, beta=a)
